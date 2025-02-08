@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 from blib2to3.pgen2.token import PERCENT
 from dask.dataframe.methods import values
 from docutils.parsers.rst.directives import percentage
+from gmpy2 import Default
 from streamlit import title, bar_chart
 from wordcloud import WordCloud, STOPWORDS
 from bidi.algorithm import get_display
@@ -91,13 +92,14 @@ if __name__ == "__main__":
     main()
 
 
-sader1402 = pd.read_excel('saderat.xlsx',
+sader1402 = pd.read_excel('/home/parsahg/R workspace/minoo/saderat.xlsx',
                           sheet_name='آمار صادرات 1402',
                           na_filter=True,skiprows=1)
 
-sader1403 = pd.read_excel('saderat.xlsx',
+sader1403 = pd.read_excel('/home/parsahg/R workspace/minoo/saderat.xlsx',
                           sheet_name='آمار صادرات 1403',
                           na_filter=True)
+
 
 
 def match_dataframes(sader1402, sader1403):
@@ -222,9 +224,9 @@ with tab1:
                 path=['category', 'subcategory1', 'subcategory2'],
                 values='value',
                 color='value',
-                color_continuous_scale=px.colors.sequential.Blues,
+                color_continuous_scale=px.colors.sequential.Aggrnyl_r,
                 hover_data={'value': True, 'percentage': '.2f'},
-                title="Treemap Example",
+                title="Treemap",
                 width=800,
                 height=600
             )
@@ -238,7 +240,7 @@ with tab1:
                 ),
                 textfont=dict(
                     size=14,
-                    color="green"
+                    color="crimson"
                 )
             )
 
@@ -321,19 +323,17 @@ with tab2: #line
         subcategories = aggregated_data[category].unique()
 
         # Add a dropdown for subcategory selection
-        selected_subcategory = st.selectbox(
+        selected_subcategory = st.multiselect(
             "یک زیرشاخه تعریف کنید",
             options=["All"] + list(subcategories),  # Include "All" option
-            index=0,  # Default to "All"
+            key='asdfasfd',default=['All']  # Default to "All"
         )
 
         # Filter data based on the selected subcategory
-        if selected_subcategory == "All":
+        if not selected_subcategory or "All" in selected_subcategory:
             filtered_data = aggregated_data  # Show all subcategories
         else:
-            filtered_data = aggregated_data[
-                aggregated_data[category] == selected_subcategory]  # Show only the selected subcategory
-
+            filtered_data = aggregated_data[aggregated_data[category].isin(selected_subcategory)]
         # Generate the plot with the filtered data
         if linechart_button:
             fig = px.line(
@@ -341,7 +341,7 @@ with tab2: #line
                 x='ماه ارسال',
                 y=value,
                 title='Time Series',
-                color=category if selected_subcategory == "All" else None,
+                color=category if len(selected_subcategory)!=1 or "All" in selected_subcategory else None,
                 # Disable color mapping if a single subcategory is selected
                 markers=True,
                 labels={'ماه ارسال': 'Month', value: 'Value'},
@@ -597,7 +597,7 @@ with tab7:
 
                 ).reset_index()
                 if is_3d_plot:
-                    scatter_fig = px.scatter(
+                    scatter_fig = px.scatter_3d(
 
                         sum_by_subcategory,
 
@@ -605,7 +605,7 @@ with tab7:
 
                         y='Sum_Value2',
 
-                        size='Sum_Value3',
+                        z='Sum_Value3',
 
                         color=category_3d,
 
@@ -617,7 +617,7 @@ with tab7:
 
                     )
                 else:
-                    scatter_fig = px.scatter_3d(
+                    scatter_fig = px.scatter(
 
                         sum_by_subcategory,
 
@@ -625,7 +625,7 @@ with tab7:
 
                         y='Sum_Value2',
 
-                        z='Sum_Value3',
+                        size ='Sum_Value3',
 
                         color=category_3d,
 
