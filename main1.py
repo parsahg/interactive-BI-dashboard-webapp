@@ -14,13 +14,63 @@ from streamlit import title, bar_chart
 from wordcloud import WordCloud, STOPWORDS
 from bidi.algorithm import get_display
 import arabic_reshaper
-st.set_page_config(
-    page_title="Professional Sales Dashboard",
-    page_icon="📊",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
+
 import streamlit as st
+import streamlit as st
+
+# اضافه کردن CSS برای زیباتر کردن دکمه‌ها، فونت‌ها و دیگر عناصر
+st.markdown("""
+    <style>
+    /* تغییر رنگ اسکرول‌بار */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #1A1A1A;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #FFD700;
+        border-radius: 10px;
+    }
+
+    /* تغییر رنگ هدر */
+    header {
+        background-color: #0D0D0D !important;
+    }
+
+    /* تغییر استایل دکمه‌ها */
+    .stButton>button {
+        background-color: #FFD700 !important;
+        color: #0D0D0D !important;
+        border-radius: 8px;
+        border: none;
+        padding: 10px 20px;
+        font-weight: bold;
+    }
+    .stButton>button:hover {
+        background-color: #E6B800 !important;
+    }
+
+    /* تغییر ظاهر چک‌باکس */
+    .stCheckbox div {
+        color: #FFD700 !important;
+        font-weight: bold;
+    }
+
+    /* تغییر استایل ویجت‌ها */
+    .stTextInput>div>div>input, .stTextArea>div>textarea {
+        background-color: #1A1A1A !important;
+        color: #FFD700 !important;
+        border-radius: 5px;
+    }
+
+    /* تغییر رنگ سایدبار */
+    .css-1lcbmhc {
+        background-color: #121212 !important;
+    }
+
+    </style>
+    """, unsafe_allow_html=True)
 
 
 def main():
@@ -39,25 +89,8 @@ def main():
 
 if __name__ == "__main__":
     main()
-# Apply custom CSS for additional styling
-st.markdown("""
-    <style>
-        .main {
-            background-color: #F1F1F1;
-            color: #202020;
-            font-family: 'sans serif';
-        }
-        .stButton>button {
-            background-color: #4CB5F5;
-            color: #FFFFFF;
-            border-radius: 10px;
-            padding: 10px 20px;
-        }
-        .stDataFrame {
-            border: 1px solid #4CB5F5;
-        }
-    </style>
-    """, unsafe_allow_html=True)
+
+
 sader1402 = pd.read_excel('saderat.xlsx',
                           sheet_name='آمار صادرات 1402',
                           na_filter=True,skiprows=1)
@@ -404,7 +437,7 @@ with tab4:
         columns_numeric = numeric_data.columns.tolist()
 
         value = st.selectbox("📌 متغیر کمی", columns_numeric,key='bbbb')
-        category = st.selectbox("📌 متغیر کیفی", columns_category,key='aaaa')
+        category = st.selectbox("📌 متغیر کیفی", columns_category,key='aa')
         piechart_button = st.button('ایجاد نمودار',key='pie')
         if sader1402[value].isnull().all():
             st.error("❌ ستون انتخاب‌شده فقط مقادیر خالی دارد.")
